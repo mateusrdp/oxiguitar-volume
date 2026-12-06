@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
+follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- **The volume plugin** (mateusrdp/oxiguitar#388): a volume pedal on every track, moved by a curve on each beat. The palette's **Fade In**, **Fade Out** and **Volume Swell** open a window to draw the volume across the beat, from silent to full, for the caret's beat or the selected beats, in one Undo step; the Track tab's **Volume** section has the same editor for the caret's beat.
+- Played by the plugin: an effect after the amps and equalizers scales the track by the curve, in even steps of decibels, full between marks; the perform hook takes the fade flags off the marked notes so the instrument doesn't fade them a second time.
+- Guitar Pro's fade in, fade out and volume swell marks play as curves of their own; the marks stay the score's, so every format keeps them, and drawn curves are kept on the beat in the song's `.oxg` file.
+- Automation: the tools run with options (where, curve), and a hidden Remove Volume Marks, for other plugins and the command line.
+- Needs OxiGuitar 0.27.1 or later (plugin interface 3.2).

@@ -1,11 +1,17 @@
 # Features and their tests
 
-Every feature of this repository and the tests that check it.
-`python3 scripts/test-all.py` runs them and checks that every row names a
-test that exists. A new feature or plugin comes with its tests and a row
-here, in the same pull request. How the Tests column is written, and what
-goes into `tests/suite.json`, is on the Testing page of OxiGuitar's manual
-(docs/manual/src/testing.md in the OxiGuitar repository).
+Everything the volume plugin does, and the tests that check it. The test names are the ones `cargo test` prints. `scripts/test-all.py` fails when a feature here names no test, or names a test that doesn't exist, so a new feature gets its row and its tests in the same pull request (the [Testing](testing.md) page says how to run them).
 
-| Feature | Tests |
-| --- | --- |
+| Feature | What it does | Tests |
+| --- | --- | --- |
+| Fade in, fade out and volume swell marks | Tools put a mark on the caret's beat or on the selected beats, in one Undo step, and the mark and its curve read back; whatever else the beat keeps stays. | `editor::tests::a_selection_names_the_beats_that_take_a_mark`, `editor::tests::a_mark_and_its_curve_are_written_on_the_beat_and_read_back`, `tests::the_tools_and_the_views_are_the_manifest_s` |
+| Automation | The three tools run with options put the mark, with a curve, on the beats named (track by number, name or "all", bars, beats, voice, or the selection) without a window; the hidden `remove` takes marks off; mistakes come back as sentences. | `automation::tests::marks_go_where_asked_with_their_curve_and_come_off` |
+| The mark's editor | Opens on the kind asked for; picking a kind gives its curve, "Off" none; the drawn curve follows the pointer; Cancel or closing the window changes nothing. | `editor::tests::the_editor_shows_the_form_and_follows_its_choices_and_the_pointer`, `form::tests::a_new_mark_opens_on_the_kind_asked_for_ready_to_apply`, `form::tests::picking_a_kind_gives_its_curve_and_off_gives_none`, `form::tests::a_mark_s_own_curve_is_shown_and_left_alone_until_changed` |
+| Guitar Pro's marks as curves | A fade in rises over the beat, a fade out falls over its second half, a swell rises to the middle and falls; a kept curve reads back in order and in range. | `shape::tests::a_mark_s_own_curve_fades_in_out_or_swells`, `shape::tests::a_kept_curve_is_read_back_in_order_and_in_range` |
+| Marks become one movement | Marks join into the volume through the song, full between them with a 5 ms ramp either side; overlapping marks follow the first; the level is a taper in decibels and a block follows the curve. | `curve::tests::marks_become_one_curve_and_the_volume_is_full_between_them`, `curve::tests::without_marks_the_volume_is_full_and_overlapping_marks_follow_the_first`, `curve::tests::the_level_is_a_taper_in_decibels_and_the_block_follows_the_curve` |
+| Only where the score says | The volume changes a track only around a marked beat; a track without marks, or a score that isn't playing, passes untouched. | `tests::the_volume_changes_the_track_only_while_a_mark_s_beat_plays` |
+| Played once, the plugin's way | The marked notes lose the fade flags the instrument would shape them by; a slide out keeps its own. | `perform::tests::a_fade_mark_s_flags_come_off_and_a_slide_out_keeps_its_own` |
+| The Volume section of the Track tab | The editor on the caret's beat: its mark, none, or nothing on a beat that takes none; a pick or a point let go is written at once, a drag only redrawn; Remove takes the mark off. | `section::tests::it_shows_the_caret_s_mark_or_none_and_nothing_on_a_rest`, `section::tests::a_pick_or_a_point_let_go_is_written_and_a_drag_only_shown` |
+| The window and the section in Slint | `ui/volume.slint` compiles as OxiGuitar compiles it, with every property and callback the Volume window and section use. | `tests::the_slint_file_has_what_the_views_set_and_hear` |
+| Real time | Nothing allocated and no system calls on the audio thread, within its time budget. | `contract::the_pedal_runs_in_real_time` |
+| A working plugin file | The manifest matches the plugin; the `.oxp` file keeps the plugin contract, with this repository's SDK version and with the newest release of OxiGuitar. | `tests::the_manifest_is_valid_for_the_plugin`, `oxiguitar_plugin_checks::the_manifest_matches_the_plugin`, `contract::the_plugin_file_keeps_the_contract`, `stage:contract (latest core)` |
