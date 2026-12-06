@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - **The volume plugin** (mateusrdp/oxiguitar#388): a volume pedal on every track, moved by a curve on each beat. The palette's **Fade In**, **Fade Out** and **Volume Swell** open a window to draw the volume across the beat, from silent to full, for the caret's beat or the selected beats, in one Undo step; the Track tab's **Volume** section has the same editor for the caret's beat.
