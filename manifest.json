@@ -1,0 +1,255 @@
+{
+  "interface": "3.2",
+  "id": "oxiguitar.volume",
+  "name": "Volume",
+  "version": "0.1.0",
+  "description": "A volume pedal on every track, moved by a curve on each beat: the palette's fade in, fade out and volume swell tools with an editor for each mark's curve, played by the plugin.",
+  "authors": [
+    "Mateus Rocha de Paula",
+    "The OxiGuitar contributors"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/mateusrdp/oxiguitar-volume",
+  "events": [
+    "score",
+    "selection"
+  ],
+  "performs": true,
+  "effects": [
+    {
+      "id": "volume",
+      "name": "Volume",
+      "follows_score": true,
+      "order": 400
+    }
+  ],
+  "tools": [
+    {
+      "id": "fade-in",
+      "name": "Fade In",
+      "description": "Puts a fade in on the caret's beat or the selected beats, and opens its window.",
+      "palette": {
+        "section": "Effects",
+        "symbol": "U+E843"
+      },
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "where": {
+            "type": "object",
+            "description": "Where: track (number from 1, name or \"all\"), bars, beats (from 1, one or the first and last) and voice (1 to 4); the selection when absent",
+            "properties": {
+              "track": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "bars": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "beats": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "voice": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          },
+          "curve": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "The volume over the beat: [percent of the beat, volume from 0 (silent) to 100 (full)] points in time order; the mark's own curve when absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "fade-out",
+      "name": "Fade Out",
+      "description": "Puts a fade out on the caret's beat or the selected beats, and opens its window.",
+      "palette": {
+        "section": "Effects",
+        "symbol": "U+E844"
+      },
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "where": {
+            "type": "object",
+            "description": "Where: track (number from 1, name or \"all\"), bars, beats (from 1, one or the first and last) and voice (1 to 4); the selection when absent",
+            "properties": {
+              "track": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "bars": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "beats": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "voice": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          },
+          "curve": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "The volume over the beat: [percent of the beat, volume from 0 (silent) to 100 (full)] points in time order; the mark's own curve when absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume-swell",
+      "name": "Volume Swell",
+      "description": "Puts a volume swell on the caret's beat or the selected beats, and opens its window.",
+      "palette": {
+        "section": "Effects",
+        "symbol": "U+E845"
+      },
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "where": {
+            "type": "object",
+            "description": "Where: track (number from 1, name or \"all\"), bars, beats (from 1, one or the first and last) and voice (1 to 4); the selection when absent",
+            "properties": {
+              "track": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "bars": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "beats": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "voice": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          },
+          "curve": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "The volume over the beat: [percent of the beat, volume from 0 (silent) to 100 (full)] points in time order; the mark's own curve when absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "remove",
+      "name": "Remove Volume Marks",
+      "description": "Automation: takes the fade and swell marks off the beats named.",
+      "hidden": true,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "where": {
+            "type": "object",
+            "description": "Where: track (number from 1, name or \"all\"), bars, beats (from 1, one or the first and last) and voice (1 to 4); the selection when absent",
+            "properties": {
+              "track": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "bars": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "beats": {
+                "type": [
+                  "integer",
+                  "array"
+                ]
+              },
+              "voice": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "ui": "ui/volume.slint",
+  "views": [
+    {
+      "id": "editor",
+      "component": "VolumeWindow",
+      "place": "window"
+    },
+    {
+      "id": "volume",
+      "component": "VolumeSection",
+      "place": "track",
+      "title": "Volume"
+    }
+  ]
+}

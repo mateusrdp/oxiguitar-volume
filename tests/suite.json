@@ -1,5 +1,6 @@
 {
   "repository": "mateusrdp/oxiguitar-volume",
-  "plugins": [],
-  "stages": []
+  "plugins": [
+    {"name": "volume", "package": "oxiguitar-volume-plugin", "library": "oxiguitar_volume_plugin"}
+  ]
 }
