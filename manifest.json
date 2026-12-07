@@ -2,7 +2,7 @@
   "interface": "3.2",
   "id": "oxiguitar.volume",
   "name": "Volume",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A volume pedal on every track, moved by a curve on each beat: the palette's fade in, fade out and volume swell tools with an editor for each mark's curve, played by the plugin.",
   "authors": [
     "Mateus Rocha de Paula",
@@ -10,6 +10,7 @@
   ],
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/mateusrdp/oxiguitar-volume",
+  "manual": "https://mateusrdp.github.io/oxiguitar-volume/",
   "events": [
     "score",
     "selection"
