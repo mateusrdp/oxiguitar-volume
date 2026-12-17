@@ -13,6 +13,8 @@ Undo takes the whole change back in one step. A beat that already has a mark ope
 
 The **Volume** section of the Track tab shows the same drawing for the beat the caret is on. Pick a mark, or drag a point and let go, and it is written at once; the red button takes the mark off.
 
+![The Volume section of the Track tab: a mark to pick, the red button that removes it, and the drawing of the volume over the beat](images/volume-section.png)
+
 ## How the marks sound
 
 - **Fade in**: the track rises from silence to full over the beat, so its notes come in without their attack.
