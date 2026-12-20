@@ -147,7 +147,7 @@ mod tests {
         // Without fade marks, the notes come back as they came.
         let plain = Perform {
             beats: vec![beat(0, None)],
-            ..track.clone()
+            ..track
         };
         assert_eq!(perform(&plain), plain.notes);
     }
