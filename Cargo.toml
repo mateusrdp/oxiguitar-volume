@@ -23,7 +23,7 @@ oxp = []
 # The SDK, from OxiGuitar's repository at the tag of its newest release
 # (the plugin interface manifest.json asks for). Nothing of OxiGuitar's is
 # on crates.io. The gain is our own code: no other library.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.4" }
 
 [dev-dependencies]
 # The contract suite (tests/contract.rs) runs the built .oxp file through
