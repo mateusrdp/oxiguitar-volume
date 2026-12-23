@@ -30,7 +30,7 @@ oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.2
 # OxiGuitar's own plugin host, and runs the pedal through the suite's
 # real-time checks.
 oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
-oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
+oxiguitar-host = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.4" }
 
 # Plugins deny `unsafe` rather than forbid it: `export_plugin!` allows it on
 # the two attributes it generates, and nowhere else.
