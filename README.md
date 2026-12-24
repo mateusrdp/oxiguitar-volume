@@ -11,7 +11,7 @@ In plain words: a volume pedal turns the whole track down and up as you rock it.
 - **Guitar Pro's marks converted**: a mark without a curve of its own plays its kind's: a fade in rises from silence over the beat, a fade out falls to silence over its second half, a swell rises to full in the middle and falls back. The marks stay the score's, so every format keeps them; your curves go in the song's `.oxg` file.
 - Automation: the tools take options (where, curve) for other plugins and the command line; a hidden Remove Volume Marks takes marks off.
 
-Needs OxiGuitar 0.29 or later (plugin interface 3.3).
+Needs OxiGuitar 1.0 or later.
 
 ## Building
 
