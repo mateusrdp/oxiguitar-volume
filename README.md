@@ -13,6 +13,10 @@ In plain words: a volume pedal turns the whole track down and up as you rock it.
 
 Needs OxiGuitar 1.0 or later.
 
+## Install
+
+The [manual's install page](https://mateusrdp.github.io/oxiguitar-volume/install.html) says how to install it on each system. On macOS, Homebrew installs it too, from [our tap](https://github.com/mateusrdp/homebrew-oxiguitar): `brew install --cask oxiguitar-volume`.
+
 ## Building
 
 ```sh
